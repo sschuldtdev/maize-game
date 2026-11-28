@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://u8lolkemver0"]
+
+[ext_resource type="Script" uid="uid://bduofbly3pyh2" path="res://maze.gd" id="1_62e2m"]
+[ext_resource type="Texture2D" uid="uid://dj7kqfbckpomo" path="res://tilemap2.png" id="2_62e2m"]
+[ext_resource type="Script" uid="uid://ll81aus31bu1" path="res://currency_module.gd" id="2_fj5cn"]
+[ext_resource type="Script" uid="uid://dvjuv7fxe575k" path="res://upgrade_module.gd" id="2_iy58a"]
+[ext_resource type="Texture2D" uid="uid://4uggjtynewme" path="res://design-space-paper-textured-background.jpg" id="2_kbped"]
+[ext_resource type="PackedScene" uid="uid://327mq3yi3yyk" path="res://player.tscn" id="3_qtu10"]
+[ext_resource type="Script" uid="uid://cdd488dcjknww" path="res://hud_control.gd" id="4_ee4bf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwpq1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ee4bf"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kbped"]
+texture = ExtResource("2_62e2m")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_uchyk"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_ee4bf")
+sources/1 = SubResource("TileSetAtlasSource_kbped")
+
+[sub_resource type="LabelSettings" id="LabelSettings_i5h0o"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iy58a"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[node name="maze" type="Node2D" unique_id=1707856581 node_paths=PackedStringArray("upgradeModule", "end_goal", "currencyModule", "hudControl")]
+script = ExtResource("1_62e2m")
+upgradeModule = NodePath("UpgradeModule")
+end_goal = NodePath("EndGoal")
+currencyModule = NodePath("CurrencyModule")
+hudControl = NodePath("HUDControl")
+
+[node name="UpgradeModule" type="Node" parent="." unique_id=683842923 node_paths=PackedStringArray("width_upgrade", "height_upgrade", "baseCurrency_upgrade", "moveSpeed_upgrade", "timer_upgrade", "mult_upgrade", "player")]
+script = ExtResource("2_iy58a")
+width_upgrade = NodePath("../HUDControl/UpgradesMenu/Upgrade1/Upgrade1Button")
+height_upgrade = NodePath("../HUDControl/UpgradesMenu/Upgrade2/Upgrade2Button")
+baseCurrency_upgrade = NodePath("../HUDControl/UpgradesMenu/Upgrade3/Upgrade3Button")
+moveSpeed_upgrade = NodePath("../HUDControl/UpgradesMenu/Upgrade4/Upgrade4Button")
+timer_upgrade = NodePath("../HUDControl/UpgradesMenu/Upgrade5/Upgrade5Button")
+mult_upgrade = NodePath("../HUDControl/UpgradesMenu/Upgrade6/Upgrade6Button")
+player = NodePath("../AnimatableBody2D")
+
+[node name="CurrencyModule" type="Node" parent="." unique_id=112501493 node_paths=PackedStringArray("hudControl", "upgrade_module")]
+script = ExtResource("2_fj5cn")
+hudControl = NodePath("../HUDControl")
+upgrade_module = NodePath("../UpgradeModule")
+
+[node name="EndGoal" type="Area2D" parent="." unique_id=981348589]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndGoal" unique_id=1889620655]
+shape = SubResource("RectangleShape2D_kwpq1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1351392369]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1266901134]
+z_index = -1
+offset_right = 1538.0
+offset_bottom = 865.0
+texture = ExtResource("2_kbped")
+expand_mode = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=152599716]
+tile_set = SubResource("TileSet_uchyk")
+
+[node name="AnimatableBody2D" parent="." unique_id=340517561 instance=ExtResource("3_qtu10")]
+position = Vector2(400, 80)
+
+[node name="HUDControl" type="Control" parent="." unique_id=1629119203 node_paths=PackedStringArray("upgradeMenu", "upgradeModule", "player", "currencyLabel", "timerLabel", "widthUpgradeLabel", "heightUpgradeLabel", "baseCurrencyUpgradeLabel", "moveSpeedUpgradeLabel", "timerUpgradeLabel", "multUpgradeLabel", "gainLabel", "widthUpgradeButton", "heightUpgradeButton", "baseCurrencyUpgradeButton", "moveSpeedUpgradeButton", "timerUpgradeButton", "multUpgradeButton")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_ee4bf")
+upgradeMenu = NodePath("UpgradesMenu")
+upgradeModule = NodePath("../UpgradeModule")
+player = NodePath("../AnimatableBody2D")
+currencyLabel = NodePath("currencyLabel")
+timerLabel = NodePath("timerLabel")
+widthUpgradeLabel = NodePath("UpgradesMenu/Upgrade1/Label")
+heightUpgradeLabel = NodePath("UpgradesMenu/Upgrade2/Label")
+baseCurrencyUpgradeLabel = NodePath("UpgradesMenu/Upgrade3/Label")
+moveSpeedUpgradeLabel = NodePath("UpgradesMenu/Upgrade4/Label")
+timerUpgradeLabel = NodePath("UpgradesMenu/Upgrade5/Label")
+multUpgradeLabel = NodePath("UpgradesMenu/Upgrade6/Label")
+gainLabel = NodePath("gainLabel")
+widthUpgradeButton = NodePath("UpgradesMenu/Upgrade1/Upgrade1Button")
+heightUpgradeButton = NodePath("UpgradesMenu/Upgrade2/Upgrade2Button")
+baseCurrencyUpgradeButton = NodePath("UpgradesMenu/Upgrade3/Upgrade3Button")
+moveSpeedUpgradeButton = NodePath("UpgradesMenu/Upgrade4/Upgrade4Button")
+timerUpgradeButton = NodePath("UpgradesMenu/Upgrade5/Upgrade5Button")
+multUpgradeButton = NodePath("UpgradesMenu/Upgrade6/Upgrade6Button")
+
+[node name="UpgradesButton" type="Button" parent="HUDControl" unique_id=4728357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1421.0
+offset_top = 801.0
+offset_right = 1472.0
+offset_bottom = 801.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+keep_pressed_outside = true
+text = " Upgrades "
+
+[node name="UpgradesMenu" type="VBoxContainer" parent="HUDControl" unique_id=2103531708]
+layout_mode = 0
+offset_left = 1203.0
+offset_top = 76.0
+offset_right = 1507.0
+offset_bottom = 379.0
+
+[node name="Upgrade1" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=1803175753]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade1" unique_id=130859344]
+layout_mode = 2
+text = " maze width: 25 cells"
+
+[node name="Upgrade1Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade1" unique_id=1726498480]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
+[node name="Upgrade2" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=448316075]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade2" unique_id=563661030]
+layout_mode = 2
+text = " maze height: 25 cells"
+
+[node name="Upgrade2Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade2" unique_id=1383717042]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
+[node name="Upgrade3" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=1664236122]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade3" unique_id=1418570295]
+layout_mode = 2
+text = " base maize/maze: 10"
+
+[node name="Upgrade3Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade3" unique_id=1063185318]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
+[node name="Upgrade4" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=493323818]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade4" unique_id=1973274766]
+layout_mode = 2
+text = " movement speed: 2.5"
+
+[node name="Upgrade4Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade4" unique_id=1682474641]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
+[node name="Upgrade5" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=2047366459]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade5" unique_id=432932925]
+layout_mode = 2
+text = " timer (+speedrun bonus)"
+
+[node name="Upgrade5Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade5" unique_id=1381096214]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
+[node name="Upgrade6" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=156798548]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade6" unique_id=1239343828]
+layout_mode = 2
+text = " maize mult: 1.0"
+
+[node name="Upgrade6Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade6" unique_id=869964228]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
+[node name="timerLabel" type="Label" parent="HUDControl" unique_id=432457972]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 60.0
+offset_right = 102.0
+offset_bottom = 112.0
+label_settings = SubResource("LabelSettings_i5h0o")
+
+[node name="currencyLabel" type="Label" parent="HUDControl" unique_id=1810744730]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_iy58a")
+
+[node name="gainLabel" type="Label" parent="HUDControl" unique_id=357639434]
+layout_mode = 0
+offset_left = 1209.0
+offset_top = 37.0
+offset_right = 1249.0
+offset_bottom = 71.0
+label_settings = SubResource("LabelSettings_iy58a")
+
+[connection signal="body_entered" from="EndGoal" to="." method="_on_end_goal_body_entered"]
+[connection signal="pressed" from="HUDControl/UpgradesButton" to="HUDControl" method="_on_upgrades_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade1/Upgrade1Button" to="UpgradeModule" method="_on_upgrade_1_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade2/Upgrade2Button" to="UpgradeModule" method="_on_upgrade_2_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade3/Upgrade3Button" to="UpgradeModule" method="_on_upgrade_3_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade4/Upgrade4Button" to="UpgradeModule" method="_on_upgrade_4_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade5/Upgrade5Button" to="UpgradeModule" method="_on_upgrade_5_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade6/Upgrade6Button" to="UpgradeModule" method="_on_upgrade_6_button_pressed"]
