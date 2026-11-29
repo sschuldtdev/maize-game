@@ -7,6 +7,7 @@ var timer_purchase: bool = false
 @export var moveSpeed_upgrade: Button
 @export var timer_upgrade: Button
 @export var mult_upgrade: Button
+@export var corn_amt_upgrade: Button
 @export var player: CharacterBody2D
 
 var upgrade1Base: float = 5.0
@@ -15,11 +16,13 @@ var upgrade3Base: float = 15.0
 var upgrade4Base: float = 30.0
 var upgrade5Base: float = 100.0
 var upgrade6Base: float = 50.0
+var upgrade7Base: float = 100.0
 var upgrade1Tally: int = 0
 var upgrade2Tally: int = 0
 var upgrade3Tally: int = 0
 var upgrade4Tally: int = 0
 var upgrade6Tally: int = 0
+var upgrade7Tally: int = 0
 
 func cost_calc(upgradeNum: int):
 	var new_cost: float = 0.0
@@ -35,6 +38,8 @@ func cost_calc(upgradeNum: int):
 			new_cost = upgrade4Base * (pow(2.5, upgrade4Tally))
 		6:
 			new_cost = upgrade6Base * (pow(3.5, upgrade6Tally))
+		7:
+			new_cost = upgrade7Base * (pow(4.5, upgrade7Tally))
 	return new_cost
 
 func _on_upgrade_1_button_pressed() -> void:
@@ -71,3 +76,9 @@ func _on_upgrade_6_button_pressed() -> void:
 		global.total_mult += 0.5
 		global.currency -= cost_calc(6)
 		upgrade6Tally += 1
+
+func _on_upgrade_7_button_pressed() -> void:
+	if global.currency >= cost_calc(7):
+		global.corn_amt += 1
+		global.currency -= cost_calc(7)
+		upgrade7Tally += 1

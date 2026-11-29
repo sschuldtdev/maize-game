@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://u8lolkemver0"]
 
 [ext_resource type="Script" uid="uid://bduofbly3pyh2" path="res://maze.gd" id="1_62e2m"]
+[ext_resource type="PackedScene" uid="uid://cdyblxofd8hk5" path="res://corn.tscn" id="2_6a6wx"]
 [ext_resource type="Texture2D" uid="uid://dj7kqfbckpomo" path="res://tilemap2.png" id="2_62e2m"]
 [ext_resource type="Script" uid="uid://ll81aus31bu1" path="res://currency_module.gd" id="2_fj5cn"]
 [ext_resource type="Script" uid="uid://dvjuv7fxe575k" path="res://upgrade_module.gd" id="2_iy58a"]
@@ -37,6 +38,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="maze" type="Node2D" unique_id=1707856581 node_paths=PackedStringArray("upgradeModule", "end_goal", "currencyModule", "hudControl")]
 script = ExtResource("1_62e2m")
+corn = ExtResource("2_6a6wx")
 upgradeModule = NodePath("UpgradeModule")
 end_goal = NodePath("EndGoal")
 currencyModule = NodePath("CurrencyModule")
@@ -60,6 +62,7 @@ upgrade_module = NodePath("../UpgradeModule")
 [node name="EndGoal" type="Area2D" parent="." unique_id=981348589]
 collision_layer = 2
 collision_mask = 2
+priority = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EndGoal" unique_id=1889620655]
 shape = SubResource("RectangleShape2D_kwpq1")
@@ -80,7 +83,7 @@ tile_set = SubResource("TileSet_uchyk")
 [node name="AnimatableBody2D" parent="." unique_id=340517561 instance=ExtResource("3_qtu10")]
 position = Vector2(400, 80)
 
-[node name="HUDControl" type="Control" parent="." unique_id=1629119203 node_paths=PackedStringArray("upgradeMenu", "upgradeModule", "player", "currencyLabel", "timerLabel", "widthUpgradeLabel", "heightUpgradeLabel", "baseCurrencyUpgradeLabel", "moveSpeedUpgradeLabel", "timerUpgradeLabel", "multUpgradeLabel", "gainLabel", "widthUpgradeButton", "heightUpgradeButton", "baseCurrencyUpgradeButton", "moveSpeedUpgradeButton", "timerUpgradeButton", "multUpgradeButton")]
+[node name="HUDControl" type="Control" parent="." unique_id=1629119203 node_paths=PackedStringArray("upgradeMenu", "upgradeModule", "player", "currencyLabel", "timerLabel", "widthUpgradeLabel", "heightUpgradeLabel", "baseCurrencyUpgradeLabel", "moveSpeedUpgradeLabel", "timerUpgradeLabel", "multUpgradeLabel", "cornAmtUpgradeLabel", "gainLabel", "widthUpgradeButton", "heightUpgradeButton", "baseCurrencyUpgradeButton", "moveSpeedUpgradeButton", "timerUpgradeButton", "multUpgradeButton", "cornAmtUpgradeButton")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -97,6 +100,7 @@ baseCurrencyUpgradeLabel = NodePath("UpgradesMenu/Upgrade3/Label")
 moveSpeedUpgradeLabel = NodePath("UpgradesMenu/Upgrade4/Label")
 timerUpgradeLabel = NodePath("UpgradesMenu/Upgrade5/Label")
 multUpgradeLabel = NodePath("UpgradesMenu/Upgrade6/Label")
+cornAmtUpgradeLabel = NodePath("UpgradesMenu/Upgrade7/Label")
 gainLabel = NodePath("gainLabel")
 widthUpgradeButton = NodePath("UpgradesMenu/Upgrade1/Upgrade1Button")
 heightUpgradeButton = NodePath("UpgradesMenu/Upgrade2/Upgrade2Button")
@@ -104,6 +108,7 @@ baseCurrencyUpgradeButton = NodePath("UpgradesMenu/Upgrade3/Upgrade3Button")
 moveSpeedUpgradeButton = NodePath("UpgradesMenu/Upgrade4/Upgrade4Button")
 timerUpgradeButton = NodePath("UpgradesMenu/Upgrade5/Upgrade5Button")
 multUpgradeButton = NodePath("UpgradesMenu/Upgrade6/Upgrade6Button")
+cornAmtUpgradeButton = NodePath("UpgradesMenu/Upgrade7/Upgrade7Button")
 
 [node name="UpgradesButton" type="Button" parent="HUDControl" unique_id=4728357]
 layout_mode = 1
@@ -199,6 +204,18 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "buy: 0 maize"
 
+[node name="Upgrade7" type="PanelContainer" parent="HUDControl/UpgradesMenu" unique_id=1498177322]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade7" unique_id=1886430458]
+layout_mode = 2
+text = " corn amount: 1"
+
+[node name="Upgrade7Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade7" unique_id=1513267263]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "buy: 0 maize"
+
 [node name="timerLabel" type="Label" parent="HUDControl" unique_id=432457972]
 layout_mode = 0
 offset_left = 7.0
@@ -229,3 +246,4 @@ label_settings = SubResource("LabelSettings_iy58a")
 [connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade4/Upgrade4Button" to="UpgradeModule" method="_on_upgrade_4_button_pressed"]
 [connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade5/Upgrade5Button" to="UpgradeModule" method="_on_upgrade_5_button_pressed"]
 [connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade6/Upgrade6Button" to="UpgradeModule" method="_on_upgrade_6_button_pressed"]
+[connection signal="pressed" from="HUDControl/UpgradesMenu/Upgrade7/Upgrade7Button" to="UpgradeModule" method="_on_upgrade_7_button_pressed"]

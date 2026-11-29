@@ -12,6 +12,7 @@ extends Control
 @export var moveSpeedUpgradeLabel: Label
 @export var timerUpgradeLabel: Label
 @export var multUpgradeLabel: Label
+@export var cornAmtUpgradeLabel: Label
 @export var gainLabel: Label
 
 @export var widthUpgradeButton: Button
@@ -20,6 +21,7 @@ extends Control
 @export var moveSpeedUpgradeButton: Button
 @export var timerUpgradeButton: Button
 @export var multUpgradeButton: Button
+@export var cornAmtUpgradeButton: Button
 
 @export var current_time: float = 0
 
@@ -42,6 +44,7 @@ func _process(delta: float) -> void:
 	var upgrade3Cost = upgradeModule.cost_calc(3)
 	var upgrade4Cost = upgradeModule.cost_calc(4)
 	var upgrade6Cost = upgradeModule.cost_calc(6)
+	var upgrade7Cost = upgradeModule.cost_calc(7)
 	
 	widthUpgradeLabel.text = " maze width: " + str(global.map_width) + " cells"
 	heightUpgradeLabel.text = " maze height: " + str(global.map_height) + " cells"
@@ -49,6 +52,7 @@ func _process(delta: float) -> void:
 	moveSpeedUpgradeLabel.text = " move speed: " + str(player.moveSpeed / 100.0)
 	timerUpgradeLabel.text = " timer bonus"
 	multUpgradeLabel.text = " maize mult: x" + str(global.total_mult)
+	cornAmtUpgradeLabel.text = " corn amount: " + str(global.corn_amt)
 	
 	widthUpgradeButton.text = "Buy: " + "%.2f" % upgrade1Cost + " maize"
 	heightUpgradeButton.text = "Buy: " + "%.2f" % upgrade2Cost + " maize"
@@ -60,6 +64,7 @@ func _process(delta: float) -> void:
 		timerUpgradeButton.text = "Bought"
 		timerUpgradeButton.disabled = true
 	multUpgradeButton.text = "Buy: " + "%.2f" % upgrade6Cost + " maize"
+	cornAmtUpgradeButton.text = "Buy: " + "%.2f" % upgrade7Cost + " maize"
 
 func _on_upgrades_button_pressed() -> void:
 	upgradeMenu.visible = !upgradeMenu.visible

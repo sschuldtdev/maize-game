@@ -1,5 +1,6 @@
 extends Node2D
 
+@export var corn: PackedScene
 @onready var maze = $TileMapLayer
 @export var upgradeModule = Node
 @export var end_goal: Area2D
@@ -15,6 +16,7 @@ const END = Vector2i(1,1)
 
 func _ready() -> void:
 	generate_maze()
+	place_corn()
 
 func reset_maze() -> void: 
 	maze_grid = []
@@ -83,10 +85,29 @@ func draw_maze() -> void:
 		var globalCoords = maze.to_global(localCoords)
 		end_goal.global_position = globalCoords
 
+func place_corn() -> void:
+	var corn_clone = corn.instantiate()
+	var c = 0
+	while c < global.corn_amt:
+		var cornVector
+		var cornRow = randi_range(0, global.map_height - 1)
+		var cornCol = randi_range(0, global.map_width - 1)
+		if maze_grid[cornRow][cornCol] == 1:
+			cornVector = Vector2i(cornCol + 9, cornRow + 1)
+			var localCoords = maze.map_to_local(cornVector)
+			var globalCoords = maze.to_global(localCoords)
+			corn_clone.global_position = globalCoords
+			add_child(corn_clone)
+			c += 1
+			continue
+		else: 
+			continue
+
 func _on_end_goal_body_entered(_body: Node2D) -> void:
 	var currency_gain = currencyModule.currency_calc()
 	global.currency += currency_gain
 	hudControl.gainLabel.text = "+" + str(currency_gain)
 	player.global_position = Vector2i(400, 80)
 	generate_maze()
+	place_corn()
 	hudControl.current_time = 0.0

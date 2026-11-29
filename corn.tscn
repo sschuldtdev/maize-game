@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cdyblxofd8hk5"]
+
+[ext_resource type="Script" uid="uid://c7yy040emdhub" path="res://corn.gd" id="1_tbhtn"]
+[ext_resource type="Texture2D" uid="uid://eb0o7twg2vf3" path="res://corn.png" id="1_vesfp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vesfp"]
+
+[node name="Area2D" type="Area2D" unique_id=2101349474]
+z_index = 6
+z_as_relative = false
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_tbhtn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1328048250]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_vesfp")
+offset = Vector2(-1.055, -0.585)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1228764806]
+shape = SubResource("RectangleShape2D_vesfp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
