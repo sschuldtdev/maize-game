@@ -1,6 +1,6 @@
 extends Node
 
-var currency: float = 100000
+var currency: float = 0
 var currencyTimerFactor: float = 300
 var total_mult: float = 1.0
 var baseCurrencyGain: int = 10

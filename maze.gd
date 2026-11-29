@@ -86,14 +86,15 @@ func draw_maze() -> void:
 		end_goal.global_position = globalCoords
 
 func place_corn() -> void:
-	var corn_clone = corn.instantiate()
 	var c = 0
 	while c < global.corn_amt:
+		print(c)
+		var corn_clone = corn.instantiate()
 		var cornVector
 		var cornRow = randi_range(0, global.map_height - 1)
 		var cornCol = randi_range(0, global.map_width - 1)
 		if maze_grid[cornRow][cornCol] == 1:
-			cornVector = Vector2i(cornCol + 9, cornRow + 1)
+			cornVector = Vector2i(cornCol + 11, cornRow + 1)
 			var localCoords = maze.map_to_local(cornVector)
 			var globalCoords = maze.to_global(localCoords)
 			corn_clone.global_position = globalCoords
