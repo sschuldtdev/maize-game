@@ -213,7 +213,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade7" unique_id=1886430458]
 layout_mode = 2
-text = " corn amount: 1"
+text = " corn level: 1"
 
 [node name="Upgrade7Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade7" unique_id=1513267263]
 layout_mode = 2
@@ -225,7 +225,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="HUDControl/UpgradesMenu/Upgrade8" unique_id=2016043915]
 layout_mode = 2
-text = " corn amount: 1"
+text = " corn value: 1"
 
 [node name="Upgrade8Button" type="Button" parent="HUDControl/UpgradesMenu/Upgrade8" unique_id=1025195365]
 layout_mode = 2

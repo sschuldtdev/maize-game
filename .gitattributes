@@ -1,7 +1,2 @@
-<<<<<<< HEAD
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
-=======
-# Auto detect text files and perform LF normalization
-* text=auto
->>>>>>> 0145f60196e3d19cfd9af652a80cd96769987edb
