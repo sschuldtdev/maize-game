@@ -88,7 +88,6 @@ func draw_maze() -> void:
 func place_corn() -> void:
 	var c = 0
 	while c < global.corn_amt:
-		print(c)
 		var corn_clone = corn.instantiate()
 		var cornVector
 		var cornRow = randi_range(0, global.map_height - 1)
@@ -107,7 +106,7 @@ func place_corn() -> void:
 func _on_end_goal_body_entered(_body: Node2D) -> void:
 	var currency_gain = currencyModule.currency_calc()
 	global.currency += currency_gain
-	hudControl.gainLabel.text = "+" + str(currency_gain)
+	hudControl.gainLabel.text = "+" + "%.2f" % currency_gain + " maize"
 	player.global_position = Vector2i(400, 80)
 	generate_maze()
 	place_corn()
